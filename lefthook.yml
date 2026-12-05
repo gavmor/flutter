@@ -9,7 +9,10 @@ pre-commit:
     biome:
       glob: "**/*.{js,ts,cjs,mjs,cts,mts,jsx,tsx,json,jsonc,css}"
       exclude: "package-lock.json"
-      run: npm run lint -- --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      run: npm exec -- biome check --error-on-warnings --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+    oxc:
+      glob: "{src/**,tests/**,scripts/**,vite.config.js,.oxlintrc.json,.oxfmtrc.json}"
+      run: npm run lint:oxc && npm run format:check
     jscpd:
       glob: "{src/**,package.json,package-lock.json}"
       run: npm run duplicates

@@ -40,6 +40,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check Oxc lint and formatting
+        run: npm run lint:oxc && npm run format:check
+
       - name: Build project
         run: npm run build
 
