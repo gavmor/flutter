@@ -52,8 +52,9 @@ and put `gitleaks` on `PATH`. Missing tools fail the hook rather than skipping i
 
 ### Before commit
 
-- Biome checks formatting, recommended lint rules, and import organization on
-  staged supported file paths. It never writes or re-stages files.
+- Oxlint (`--deny-warnings`) and a non-writing Oxfmt check cover `src`, `tests`,
+  `scripts` and `vite.config.js` when any of those change. Neither writes or
+  re-stages files. CSS is excluded from formatting; see `OXC-MIGRATION.md`.
 - TypeScript checks the project when source, tests, compiler settings, or package
   files change. jscpd checks the whole source tree with a 0% duplication threshold
   when source or package files change; staged-only duplicate scans would miss
@@ -69,7 +70,7 @@ and put `gitleaks` on `PATH`. Missing tools fail the hook rather than skipping i
   Script-only edits do not require a lockfile change.
 
 Lefthook hides unstaged portions of partially staged files during `pre-commit`
-and restores them afterward. Biome, spelling, and architecture checks read those
+and restores them afterward. Spelling and architecture checks read those
 staged file versions. Secret/file/lockfile guards inspect the index directly.
 Whole-project checks may still see unstaged edits in other files. No command
 automatically adds changes to the commit.
