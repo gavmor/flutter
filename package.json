@@ -24,7 +24,7 @@
     "test:core": "tsx --test tests/core.test.ts",
     "prepare": "lefthook install",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check --error-on-warnings && npm run lint:oxc && npm run format:check",
+    "lint": "npm run lint:oxc && npm run format:check",
     "lint:oxc": "oxlint --deny-warnings src tests scripts vite.config.js",
     "format:check": "oxfmt --check src tests scripts vite.config.js",
     "duplicates": "jscpd src --threshold 0",
@@ -36,7 +36,6 @@
   },
   "devDependencies": {
     "@ast-grep/cli": "^0.51.2",
-    "@biomejs/biome": "^2.6.7",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "cspell": "^10.4.1",

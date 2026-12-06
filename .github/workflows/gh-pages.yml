@@ -41,7 +41,7 @@ jobs:
         run: npm ci
 
       - name: Check Oxc lint and formatting
-        run: npm run lint:oxc && npm run format:check
+        run: npm run lint
 
       - name: Build project
         run: npm run build
